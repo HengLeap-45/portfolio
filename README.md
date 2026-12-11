@@ -40,6 +40,17 @@ npm run deploy:rules
 
 Firebase Hosting configuration is in `firebase.json`; `.firebaserc` selects the configured Firebase project. Review both before deploying if you intend to use a different project.
 
+## Deploy to Vercel
+
+Import this project folder in Vercel, or sign in with the Vercel CLI and deploy:
+
+```sh
+npx vercel login
+npm run deploy:vercel
+```
+
+`vercel.json` configures the Vite production output and SPA fallback. After the first deployment, add the assigned `*.vercel.app` hostname under Firebase Console → Authentication → Settings → Authorized domains. Add your custom domain there as well if you configure one.
+
 ## Build checks
 
 ```sh
