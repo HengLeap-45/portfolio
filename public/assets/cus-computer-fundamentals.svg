@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" rx="28" fill="#eaf4ff"/>
+  <circle cx="1020" cy="120" r="210" fill="#b9d9ff" opacity=".75"/>
+  <circle cx="130" cy="790" r="250" fill="#d4e8ff" opacity=".8"/>
+  <rect x="70" y="70" width="1060" height="760" rx="18" fill="#fff" stroke="#0c4a91" stroke-width="8"/>
+  <rect x="96" y="96" width="1008" height="708" rx="10" fill="none" stroke="#7db3e8" stroke-width="3" stroke-dasharray="12 10"/>
+  <image href="/assets/cus-logo.jpg" x="95" y="120" width="210" height="210"/>
+  <text x="600" y="238" text-anchor="middle" fill="#12304a" font-family="Arial, sans-serif" font-size="34" font-weight="700">CAMBODIA UNIVERSITY FOR SPECIALTIES</text>
+  <text x="600" y="300" text-anchor="middle" fill="#0c4a91" font-family="Arial, sans-serif" font-size="24" font-weight="700">COURSE COMPLETION</text>
+  <line x1="360" y1="338" x2="840" y2="338" stroke="#8db7df" stroke-width="3"/>
+  <text x="600" y="440" text-anchor="middle" fill="#10263a" font-family="Arial, sans-serif" font-size="70" font-weight="800">Computer Fundamentals</text>
+  <text x="600" y="510" text-anchor="middle" fill="#52677a" font-family="Arial, sans-serif" font-size="30">Core computer skills and digital productivity</text>
+  <rect x="410" y="570" width="380" height="120" rx="18" fill="#edf6ff" stroke="#8db7df" stroke-width="3"/>
+  <text x="600" y="615" text-anchor="middle" fill="#52677a" font-family="Arial, sans-serif" font-size="24">Awarded to</text>
+  <text x="600" y="662" text-anchor="middle" fill="#10263a" font-family="Arial, sans-serif" font-size="38" font-weight="800">Tha Leapheng</text>
+  <text x="600" y="770" text-anchor="middle" fill="#6b7d8d" font-family="Arial, sans-serif" font-size="22">Stylized course credential</text>
+</svg>

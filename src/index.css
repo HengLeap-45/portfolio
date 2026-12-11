@@ -1,0 +1,279 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light mode neutral system (60% canvas / 30% structural surfaces) */
+  --bg: #f6f7fb;
+  --bg-glass: rgba(246, 247, 251, 0.78);
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-subtle: #edf0f7;
+  --ink: #121526;
+  --soft: #525870;
+  --line: rgba(18, 21, 38, 0.11);
+  --line-strong: rgba(18, 21, 38, 0.22);
+  --on-accent: #121526;
+  --on-light: #121526;
+  --shadow-card: 0 12px 32px -18px rgba(18, 21, 38, 0.18);
+  --shadow-elevated: 0 24px 60px -24px rgba(18, 21, 38, 0.26);
+
+  /* Default Sunset palette (faithful to original portfolio) */
+  --coral: #ff6b4a;
+  --violet: #7b5cff;
+  --mint: #1eb990;
+  --sun: #ffc53d;
+  --pink: #ef4b95;
+  --sky: #2da8f6;
+  --link: #5d3df5;
+  --accent-grad: linear-gradient(135deg, #ff6b4a 0%, #ef4b95 52%, #7b5cff 100%);
+}
+
+:root[data-theme="dark"],
+:root.dark {
+  --bg: #06081a;
+  --bg-glass: rgba(8, 11, 30, 0.72);
+  --surface: rgba(15, 19, 44, 0.76);
+  --surface-solid: #111633;
+  --surface-subtle: rgba(255, 255, 255, 0.06);
+  --ink: #f4f6ff;
+  --soft: #b2b9d6;
+  --line: rgba(226, 232, 255, 0.14);
+  --line-strong: rgba(226, 232, 255, 0.28);
+  --on-accent: #0f1224;
+  --on-light: #121526;
+  --shadow-card: 0 18px 42px -22px rgba(2, 4, 14, 0.72);
+  --shadow-elevated: 0 32px 80px -28px rgba(0, 0, 0, 0.85);
+  --link: #a998ff;
+}
+
+/* Palette: Ocean */
+:root[data-palette="ocean"] {
+  --coral: #0ea5e9;
+  --violet: #3b5bfd;
+  --mint: #14b8a6;
+  --sun: #f5b73b;
+  --pink: #6366f1;
+  --sky: #38bdf8;
+  --link: #2563eb;
+  --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #3b5bfd 52%, #14b8a6 100%);
+}
+:root[data-palette="ocean"].dark {
+  --link: #7dd3fc;
+}
+
+/* Palette: Forest */
+:root[data-palette="forest"] {
+  --coral: #16a34a;
+  --violet: #0d9488;
+  --mint: #22c55e;
+  --sun: #eab308;
+  --pink: #f97316;
+  --sky: #0ea5e9;
+  --link: #15803d;
+  --accent-grad: linear-gradient(135deg, #16a34a 0%, #0d9488 55%, #eab308 100%);
+}
+:root[data-palette="forest"].dark {
+  --link: #6ee7b7;
+}
+
+/* Palette: Berry */
+:root[data-palette="berry"] {
+  --coral: #e11d74;
+  --violet: #8b5cf6;
+  --mint: #10b981;
+  --sun: #fbbf24;
+  --pink: #ec4899;
+  --sky: #60a5fa;
+  --link: #be185d;
+  --accent-grad: linear-gradient(135deg, #e11d74 0%, #8b5cf6 52%, #fbbf24 100%);
+}
+:root[data-palette="berry"].dark {
+  --link: #f9a8d4;
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-coral: var(--coral);
+  --color-violet: var(--violet);
+  --color-mint: var(--mint);
+  --color-sun: var(--sun);
+  --color-pink: var(--pink);
+  --color-sky: var(--sky);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+  background-color: transparent;
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  letter-spacing: 0.008em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive surfaces */
+.glass-surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-bar {
+  background: var(--bg-glass);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.card-spotlight {
+  position: relative;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 220ms ease;
+}
+
+.card-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 62%
+  );
+  transition: opacity 200ms ease;
+}
+
+.card-spotlight:hover::after {
+  opacity: 1;
+}
+
+.card-spotlight:hover {
+  transform: translateY(-3px);
+}
+
+.grad-text {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Marquee animation */
+@keyframes marquee-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-slide 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle float for showcase elements */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+/* Smooth focus visibility */
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* Custom range inputs for budget estimator and before/after slider */
+input[type="range"].portfolio-range {
+  accent-color: var(--violet);
+  height: 6px;
+  cursor: pointer;
+}
+
+/* Animated gradient CTA */
+@keyframes gradient-pan {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.cta-gradient {
+  background: linear-gradient(120deg, var(--coral), var(--pink), var(--violet), var(--sky));
+  background-size: 240% 240%;
+  animation: gradient-pan 12s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float-slow,
+  .cta-gradient {
+    animation: none;
+  }
+  .card-spotlight:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  #space-bg,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}

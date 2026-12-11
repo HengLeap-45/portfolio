@@ -1,0 +1,6 @@
+{
+  "name": "Tha Leapheng — Portfolio",
+  "description": "Colorful interactive web design and front-end development portfolio of Tha Leapheng with live project previews, filters, certificates publishing, dark mode space theme, optional user accounts, and management dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

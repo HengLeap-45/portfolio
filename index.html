@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-palette="sunset">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        try {
+          const saved = JSON.parse(localStorage.getItem('portfolio-theme-mode') || 'null');
+          const legacy = localStorage.getItem('portfolio-theme');
+          const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const mode =
+            saved === 'dark' || saved === 'light' || saved === 'system'
+              ? saved
+              : legacy === 'dark' || legacy === 'light'
+                ? legacy
+                : 'light';
+          const resolved = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode;
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.classList.toggle('dark', resolved === 'dark');
+          document.documentElement.style.colorScheme = resolved;
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.classList.remove('dark');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      })();
+    </script>
+    <title>Tha Leapheng — Portfolio</title>
+    <meta
+      name="description"
+      content="Colorful interactive web design and front-end development portfolio of Tha Leapheng with live project previews, filters, certificates publishing, dark mode space theme, optional user accounts, and management dashboard."
+    />
+    <meta property="og:title" content="Tha Leapheng — Portfolio" />
+    <meta
+      property="og:description"
+      content="Web designer and front-end developer in Phnom Penh. Explore filterable project previews, courses and certificates, services, and interactive tools."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

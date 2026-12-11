@@ -1,0 +1,570 @@
+{
+  "entities": {
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Trusted administrator grant keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered account profile containing user information managed by the owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member", "admin"],
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "suspended"],
+          "maxLength": 16
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "SavedProject": {
+      "title": "SavedProject",
+      "description": "A project bookmarked by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "projectId", "projectTitle", "createdAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Course completion certificate or credential posted on the portfolio.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Web Design", "Graphic Design", "Programming", "Short course", "Achievement"],
+          "maxLength": 40
+        },
+        "type": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "date": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "color": {
+          "type": "string",
+          "enum": ["coral", "violet", "mint", "sky", "sun", "pink"],
+          "maxLength": 16
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 260
+        },
+        "about": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 1500
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "credentialId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "verifyUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "hasUploadedImage": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "issuer",
+        "category",
+        "type",
+        "date",
+        "color",
+        "summary",
+        "about",
+        "featured",
+        "published",
+        "hasUploadedImage",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CertificateImage": {
+      "title": "CertificateImage",
+      "description": "Compressed uploaded certificate scan stored separately to keep certificate list payloads lightweight.",
+      "type": "object",
+      "properties": {
+        "certId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 22,
+          "maxLength": 380000
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/webp"],
+          "maxLength": 24
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["certId", "dataUrl", "mimeType", "published", "authorId", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project case study with interactive preview metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "cat": {
+          "type": "string",
+          "enum": ["web", "design", "javascript"],
+          "maxLength": 24
+        },
+        "year": {
+          "type": "number"
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["ocean", "sunset", "mint", "violet", "berry", "amber"],
+          "maxLength": 24
+        },
+        "previewKey": {
+          "type": "string",
+          "enum": ["responsive", "figma", "interactive", "campus", "cafe", "tracker", "custom"],
+          "maxLength": 24
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 280
+        },
+        "challenge": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 1000
+        },
+        "approach": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 1200
+        },
+        "result": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 1000
+        },
+        "stack": {
+          "type": "array",
+          "description": "Up to 10 core technologies or design tools."
+        },
+        "demoUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "repoUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "stat1Value": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "stat1Label": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "stat2Value": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "stat2Label": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "stat3Value": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "stat3Label": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "cat",
+        "year",
+        "tag",
+        "accent",
+        "previewKey",
+        "summary",
+        "challenge",
+        "approach",
+        "result",
+        "stack",
+        "featured",
+        "published",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Project inquiry or call slot request submitted by a signed-in visitor.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["message", "call"],
+          "maxLength": 16
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "budget": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "services": {
+          "type": "array",
+          "description": "Up to 6 requested service categories."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 2000
+        },
+        "requestedSlot": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "read", "replied", "archived"],
+          "maxLength": 16
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "kind",
+        "name",
+        "email",
+        "budget",
+        "services",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public customizable portfolio metadata edited by admin.",
+      "type": "object",
+      "properties": {
+        "availabilityText": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "profilePhotoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "nowWorkingOn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "cvUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["availabilityText", "nowWorkingOn", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Trusted administrator grants for role-based access control."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered user accounts with strict owner/admin PII isolation."
+    },
+    "/users/{uid}/savedProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/SavedProject" },
+      "description": "Projects bookmarked by each signed-in user."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Published and draft course certificates posted by the portfolio owner."
+    },
+    "/certificateImages/{certId}": {
+      "schema": { "$ref": "#/entities/CertificateImage" },
+      "description": "Compressed uploaded certificate scan images fetched on demand."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects managed by the owner and publicly readable when published."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Contact messages and call booking requests private to sender and admin."
+    },
+    "/settings/site": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public portfolio highlight configuration edited by admin."
+    }
+  }
+}
